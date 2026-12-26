@@ -16,26 +16,101 @@ function sunGate(){
  for(let i of [-1,1]){box(i*14-4,-39,8,39,'#ce7849');box(i*14-4,-39,3,39,'#ffca72');box(i*14-6,-40,12,4,cream)}
  box(-18,-44,36,5,'#933e2a');poly(gold,-23,-44,0,-51,23,-44);oval(0,-26,10,10,gold);oval(0,-26,7,7,'#fffbcd')
 }
+function hushGrove(){
+ for(const [x,s] of [[-14,2.2],[13,2.8],[0,3.7]])pine(x,0,s);
+ for(let x of [-10,0,10]){
+   line('#612f29',.6,x,-19,x,-13);
+   oval(x,-13,2,2,gold);
+ }
+}
+function copperWorks(){
+ for(let x of [-17,-8]){
+   box(x,-34,5,34,'#823d3c');box(x,-33,2,32,'#f38444');box(x-1,-36,7,4,ink);
+   for(let j=0;j<4;j++){
+     let u=(j+time*.65)%4;
+     oval(x+2+u*u,-37-4*u,1+u*1.4,1+u,'#ffe7bea8');
+   }
+ }
+ box(-14,-16,32,16,'#b84830');
+ oval(7,-17,14,14,'#165866');oval(5,-17,11,13,'#40b8aa');
+ box(-8,-17,30,17,'#dc7a3a');box(-9,-19,32,3,gold);
+ for(let x of [-5,3,11])box(x,-13,5,11,ink,2);
+}
+function stoneNeedles(){
+ for(let [x,h] of [[-17,28],[15,39],[0,61]]){
+   poly('#423562',x-13,0,x-5,-h+13,x+3,-h,x+10,0);
+   poly('#9c79b7',x-13,0,x-5,-h+13,x+3,-h,x-3,-10);
+   poly('#f9b997',x-5,-h+13,x+3,-h,x-2,-h+17);
+ }
+}
+function mossBridge(){
+ c.beginPath();c.arc(0,0,23,PI,tau);c.strokeStyle='#164f56';c.lineWidth=10;c.stroke();
+ for(let j=0;j<11;j++){
+   local(0,0,1,()=>{c.rotate((j-5)*.28);box(-3,-30,6,10,'#548e72');box(-3.6,-32,7,4,'#a3ce43')});
+ }
+ for(let j=-2;j<=2;j++)box(j*5,-21,1,6+sin(j)*5,'#5d9f37');
+}
+function havenPagoda(){
+ box(-.6,-51,1.2,14,ink);poly('#fc5521',0,-51,13,-48,0,-45);
+ for(let i=0;i<3;i++){
+   let w=21-4*i,y=-12*i;
+   box(-w*.53,y-10,w*1.06,10,'#a13527');
+   for(let side of [-1,1])box(side*w*.26-1.5,y-7,3,6,gold);
+   poly('#16435c',-w,y-13,-w*.58,y-11,0,y-19,w*.58,y-11,w,y-13,w*.73,y-7,-w*.73,y-7);
+   line('#ffa92e',1,-w,y-13,-w*.73,y-7,w*.73,y-7,w,y-13);
+ }
+}
+function frostSummits(){
+ for(let [x,h] of [[-17,37],[18,44],[0,58]]){
+   poly('#53799e',x-24,0,x,-h,x+23,0);
+   poly('#9de0ef',x-24,0,x,-h,x-4,-10);
+   poly('#fffef7',x-11,-h*.54,x,-h,x+10,-h*.56,x+4,-h*.65,x,-h*.48,x-3,-h*.64);
+ }
+}
+function bellTower(){
+ for(let side of [-1,1]){box(side*13-2,-35,5,35,'#8e3841');box(side*13-2,-35,2,35,'#fc8b4d')}
+ poly(ink,-19,-33,0,-48,19,-33);box(-18,-34,36,3,'#e25236');
+ local(0,-32,1,()=>{
+   c.rotate(sin(time*1.6)*.17);line(ink,2,0,0,0,24);oval(0,24,2,2,gold);
+   oval(0,12,7,8,gold);poly(gold,-7,11,7,11,10,21,-10,21);box(-10,20,20,2,'#c6661e');
+ });
+}
+// Shoreline, grass or stone cap, shadow and sunlit cliff. Shared with both charts.
+const terrain=[
+ ['#c44829','#ef8036','#8e3934','#ffaf62'], ['#9ea927','#edcf43','#a36b38','#ffd975'],
+ ['#cc842a','#ffc262','#a04c2a','#ffdc93'], ['#085a51','#22986e','#235565','#64ad89'],
+ ['#ae5134','#da783e','#733745','#e88959'], ['#654586','#b58bc5','#413562','#9d7bb4'],
+ ['#448431','#94c944','#365952','#84aa68'], ['#13848a','#49ccc0','#236375','#67b1a6'],
+ ['#85cbe3','#f4fdff','#526e9e','#a1dbee'], ['#a34e6a','#f38f84','#783853','#da7976']
+];
+const landmarks=[()=>local(0,0,.76,beacon),windmill,sunGate,hushGrove,copperWorks,stoneNeedles,mossBridge,havenPagoda,frostSummits,bellTower];
 function cliffHarbor(i,r,h){
+ const [rim,top,shade,lit]=terrain[i];
  oval(0,1,r*1.23,9,'#66ffe27a');oval(0,1,r*1.1,7,cream);oval(0,0,r*1.06,6,'#efba72');
- poly("#81454a",-r,0,-r,-h+r*.25,0,-h,r,-h+r*.25,r,0,0,4);
+ poly(shade,-r,0,-r,-h+r*.25,0,-h,r,-h+r*.25,r,0,0,4);
  for(let j=0;j<18;j++){
   let x=(j/9-1)*r,b=4*(1-(x/r)**2),y=-h+abs(x)*.24+noise(j+i)*3,w=r/8;
-  poly(['#81454a','#aa5341','#d47447','#8f4440'][j%4],x,b,x+noise(j)*4,y,x+w,y-2,x+w-2,b);poly('#f59c51',x,b,x+noise(j)*4,y,x+w*.52,y,x+w*.20,b);box(x,y-2,w,3,'#619635');
+  poly(shade,x,b,x+noise(j)*4,y,x+w,y-2,x+w-2,b);poly(lit,x,b,x+noise(j)*4,y,x+w*.52,y,x+w*.20,b);box(x,y-2,w,3,rim);
  }
- oval(0,-h+3,r*.8,6,'#9cbf38');
- if(i>2&&i!==7){poly('#654351',-r*.6,-h,0,-h*2.5,r*.5,-h);poly('#df794c',-r*.6,-h,0,-h*2.5,-6,-h*1.52,0,-h);poly(cream,-r*.23,-h*1.94,0,-h*2.5,r*.17,-h*2,-2,-h*2.14)}
- for(let j=0;j<21;j++){let x=(noise(j+i*32)-.5)*r*1.9;if(abs(x)>9)pine(x,-h+abs(x)*.21,noise(j+14)*1.3+.5)}
+ oval(0,-h+3,r*.8,6,top);
+ for(let j=0;j<21;j++){let x=(noise(j+i*32)-.5)*r*1.9;if(abs(x)>(i<3?10:22))pine(x,-h+abs(x)*.21,noise(j+14)*1.3+.5)}
  for(let j of [-1,1])cottage(j*r*.47,-h+8,1.05);
- local(0,-h+4,1,()=>{if(i===0)local(0,0,.76,beacon);else if(i===1)windmill();else if(i===2)sunGate();else cottage(0,0,1.7)});
+ local(0,-h+4,1,landmarks[i]);
  for(let j=0;j<10;j++)oval(noise(j)*r*2-r,4+sin(time+j)*2,noise(j+6)*6,.56,cream);
  box(-12,4,22,2,'#653a34');for(let j=-12;j<=10;j+=5)box(j,2,1,6,'#533336');
 }
 function drawArchipelago(){
- islands.map(([x,z,r,h],i)=>[...project(x,z),i,r,h]).sort((a,b)=>b[3]-a[3]).forEach(([x,y,s,d,i,r,h])=>{
-  if(d<26||x+r*s*1.3<0||x-r*s*1.3>1200)return;
-  c.globalAlpha=clamp(1.3-d/850,.25,1);local(x,y,s,()=>cliffHarbor(i,r,h));c.globalAlpha=1;
+ const scenery=seaTraffic();
+ islands.forEach(([east,north,r,h],i)=>{
+   const [x,y,s,d]=project(east,north);
+   if(d<26||x+r*s*1.3<0||x-r*s*1.3>1200)return;
+   scenery.push({d,draw(){local(x,y,s,()=>{
+     c.globalAlpha=clamp(1.3-d/850,.25,1);
+     cliffHarbor(i,r,h);
+   })}});
  });
+ scenery.sort((a,b)=>b.d-a.d).forEach(item=>item.draw());
+ coastalGulls();
 }
 function pearlAndCourse(){
  let [x,z,r]=islands[target],a=bearing(x,z),len=distance(x,z)-r-5;

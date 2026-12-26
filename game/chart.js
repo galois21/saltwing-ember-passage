@@ -12,7 +12,15 @@ function navigationChart(){
  let [px,py]=chartPoint(ship.x,ship.z),[tx,ty]=chartPoint(...islands[target]);
  c.setLineDash([6,4]);line(gold,3,px,py,tx,ty);c.setLineDash([]);
  if(atlas)treasures.forEach((p,i)=>{if(!pearls.has(i))diamond(...chartPoint(...p),5,gold)});
- islands.forEach(([x,z,r,h,name],i)=>{let [a,b]=chartPoint(x,z);oval(a,b,r*k+4,r*k+4,'#37bec3');oval(a,b,r*k+1,r*k+1,cream);oval(a,b,r*k-1,r*k-1,visited.has(i)?'#4ed99e':'#709941');if(i<3||i===7||i===target){diamond(a,b,9,ink);diamond(a,b,6,i===target?gold:cream)}if(atlas){let offset=i===0?-30:i===1?32:0;box(a-59+offset,b+13,118,21,ink,6);label(name,a+offset,b+29,16,i===target?gold:cream)}});
+ islands.forEach(([x,z,r,h,name],i)=>{
+   const [a,b]=chartPoint(x,z);
+   local(a,b,1,()=>paintCoast(i,r*k));
+   if(atlas){
+     let offset=i===0?-30:i===1?32:0;
+     box(a-59+offset,b+13,118,21,ink,6);
+     label(name,a+offset,b+29,16,i===target?gold:cream);
+   }
+ });
  treasures.forEach((p,i)=>{if(!pearls.has(i)&&!atlas)diamond(...chartPoint(...p),atlas?5:2.5,gold)});
  local(px,py,1,()=>{c.rotate(ship.yaw);poly(ink,0,-19,13,14,0,9,-13,14);poly('#ff6038',0,-15,10,11,0,5,-10,11);poly(cream,0,-15,0,5,-10,11)});c.restore();
  oval(X,Y-R,15,15,ink);label('N',X,Y-R+6,17,gold);
@@ -32,4 +40,27 @@ function questHUD(){
  if(time<until||near){box(387,570,426,47,ink,20);label(time<until?notice:'E   •   Dock at '+near[4],600,601,23,gold)}
  navigationChart();
  if(ended){box(0,0,1200,750,'#072238c9');label('The passage burns bright',600,330,56,gold,'center','serif');label(`Beacon lit  •  ${Math.floor(elapsed)} seconds  •  ${visited.size} shores  •  ${pearls.size} pearls`,600,391,24);label('R   /   New voyage',600,471,23,gold)}
+}
+
+function paintCoast(i,r){
+ const [rim,top]=terrain[i];
+ function contour(scale,fill){
+   const points=[];
+   for(let j=0;j<24;j++){
+     let angle=j*tau/24;
+     let radius=scale*(.95+.11*sin(angle*3+i*2)+.17*(noise(i*43+j)-.5));
+     points.push(cos(angle)*radius,sin(angle)*radius);
+   }
+   poly(fill,...points);
+ }
+ contour(r+4,visited.has(i)?'#5fffb4':'#3eb8cd');
+ contour(r+1.6,cream);contour(r,rim);contour(r*.72,top);
+ if(atlas){
+   local(0,7,.51,landmarks[i]);
+   if(visited.has(i))line(cream,3,-r,0,-r+4,4,-r+11,-5);
+ }
+ if(i<3||i===7||i===target){
+   const x=atlas?r*.78:0,y=atlas?-r*.57:0;
+   diamond(x,y,atlas?9:6,ink);diamond(x,y,atlas?6:3.8,i===target?gold:cream);
+ }
 }
